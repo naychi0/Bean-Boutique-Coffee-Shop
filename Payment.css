@@ -1,0 +1,38 @@
+/* ==========================================================
+           SUCCESS MODAL STYLING
+           ========================================================== */
+        .success-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 9999;
+            display: none; /* မူလအခြေအနေတွင် ဖျောက်ထားမည် */
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        .success-box {
+            background: #fff; padding: 40px; border-radius: 16px;
+            text-align: center; box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: popIn 0.4s ease forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .success-icon { font-size: 4rem; color: #f4b04f; margin-bottom: 15px; }
+        .success-box h2 { color: #1e3932; margin-bottom: 10px; font-size: 1.8rem; }
+        .success-box p { color: #666; font-size: 0.95rem; }
+
+          .checkout-page { padding: 60px 5%; background-color: #f9f9f9; min-height: 80vh; }
+        .checkout-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .checkout-box { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .checkout-box h2 { font-size: 1.5rem; color: #1e3932; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .order-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .order-table th, .order-table td { padding: 12px 0; border-bottom: 1px solid #eee; text-align: left; }
+        .order-table th { color: #888; font-weight: 500; font-size: 0.9rem; }
+        .order-table td { color: #1a1a1a; font-weight: 500; }
+        .order-total { font-size: 1.3rem; font-weight: 700; color: #1e3932; text-align: right; margin-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-family: 'Poppins', sans-serif; }
+        .btn-pay { width: 100%; background:  #f4b04f; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .btn-pay:hover { background: #f4b04f; }
+        @media (max-width: 768px) { .checkout-container { grid-template-columns: 1fr; } }

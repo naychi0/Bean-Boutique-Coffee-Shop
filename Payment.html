@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bean Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Coffeestyle.css">
+    <link rel="stylesheet" href="Payment.css">
+     <link rel="stylesheet" href="Master.css">
+   
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Bean Boutique</div>
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Coffee.html">Coffee</a>
+            <a href="Equipment.html">Equipment</a>              
+            <a href="Event.html">Events</a>
+            <a href="Offer.html">Offers</a>
+            <a href="Card.html" id="navCartLink"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+        </nav>
+    </header>
+
+    <div class="checkout-page">
+        <div class="checkout-container">
+            
+            <div class="checkout-box">
+                <h2>Order Summary</h2>
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th style="text-align:right;">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="checkoutSummaryBody">
+                        </tbody>
+                </table>
+                <div class="order-total">
+                    Total: <span id="checkoutGrandTotal">$0.00</span>
+                </div>
+            </div>
+
+            <div class="checkout-box">
+                <h2>Billing Details</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping Address</label>
+                        <input type="text" required placeholder="123 Coffee Street, Yangon">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select required>
+                            <option value="">Select Payment Method</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="kbzpay">KBZPay / KPay</option>
+                            <option value="cod">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-pay">Place Order</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="successOverlay" class="success-overlay">
+        <div class="success-box">
+            <i class="fa-solid fa-circle-check success-icon"></i>
+            <h2>Order Successful!</h2>
+            <p>Thank you for your purchase.<br>You will be redirected to the home page shortly.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+   
+</body>
+</html>

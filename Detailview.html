@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Americano - Bean Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Coffeestyle.css">
+     <link rel="stylesheet" href="Detailview.css">
+    <style>
+     
+    </style>
+</head>
+<body class="product-page-body">
+
+    <header class="navbar">
+        <div class="logo">Bean Boutique</div>
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Coffee.html">Coffee</a>
+            <a href="Equipment.html">Equipment</a>              
+            <a href="Event.html">Events</a>
+            <a href="Offer.html">Offers</a>
+            <a href="Card.html" id="navCartLink"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+        </nav>
+    </header> 
+
+    <header class="product-header-section">
+        <div class="product-header-container">
+            <img src="image/orangeamericano.jpg" alt="Orange Americano" class="product-main-img"> 
+            <div class="product-title-info">
+                <h1 id="productTitle">Orange Americano</h1>
+                <p class="calories">120 calories <i class="fa-regular fa-circle-info"></i></p>
+            </div>
+        </div>
+    </header>
+
+    <main class="product-details-container">
+        <section class="size-section">
+            <h2 class="section-title">Size options</h2>
+            <hr class="title-underline">
+            <div class="size-selector">
+                <div class="size-option" onclick="selectSize(this, 5.50)">
+                    <div class="cup-icon"><i class="fa-solid fa-mug-hot" style="font-size: 1rem;"></i></div>
+                    <span class="size-name">Tall</span>
+                    <span class="size-oz">12 fl oz</span>
+                </div>
+                <div class="size-option active" onclick="selectSize(this, 6.50)">
+                    <div class="cup-icon"><i class="fa-solid fa-mug-hot" style="font-size: 1.3rem;"></i></div>
+                    <span class="size-name">Grande</span>
+                    <span class="size-oz">16 fl oz</span>
+                </div>
+                <div class="size-option" onclick="selectSize(this, 7.50)">
+                    <div class="cup-icon"><i class="fa-solid fa-mug-hot" style="font-size: 1.6rem;"></i></div>
+                    <span class="size-name">Venti</span>
+                    <span class="size-oz">24 fl oz</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="options-section">
+            <h2 class="section-title">What's included</h2>
+            <hr class="title-underline">
+
+            <div class="option-box">
+                <span class="option-label">Syrup</span>
+                <span class="option-value">Classic Syrup</span>
+                <div class="counter">
+                    <i class="fa-solid fa-circle-minus"></i><span class="qty-num">2</span><i class="fa-solid fa-circle-plus"></i>
+                </div>
+            </div>
+
+            <div class="option-box clickable">
+                <span class="option-label">Juice</span>
+                <span class="option-value">Fresh Orange Juice</span>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+            </div>
+
+            <div class="sticky-action-bar">
+                <button class="btn-add-order" id="addToOrderBtn">Add to Order - $<span id="currentPrice">6.50</span></button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links-container">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <a href="#">Our Heritage</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h4>Order and Pick Up</h4>
+                <a href="#">Order on the Web</a>
+                <a href="#">Delivery Options</a>
+            </div>
+        </div>
+        <p class="copyright-text" style="text-align: center; padding-bottom: 20px;">© 2026 Bean Boutique Coffee Company.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+
+</body>
+</html>

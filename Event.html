@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean Boutique - Events & Workshops</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+     <link rel="stylesheet" href="Event.css">
+     <link rel="stylesheet" href="Master.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Bean Boutique</div>
+        <nav class="nav-links">
+            <a href="Home.html">Home</a>
+            <a href="Coffee.html">Coffee</a>
+            <a href="Equipment.html">Equipment</a>          
+            <a href="Event.html" class="active">Events</a> 
+            <a href="Offer.html">Offers</a>
+            <a href="Cart.html" id="navCartLink"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+        </nav>
+    </header> 
+
+    <section class="events-hero">
+        <div class="events-hero-content">
+            <h1>Upcoming Events & Workshops</h1>
+            <p>Join our community. Learn the art of brewing, taste unique blends, and meet the masters behind your favorite cup.</p>
+        </div>
+    </section>
+
+    <section class="event-gallery-section">
+        <div class="slideshow-container">
+            <div class="slide fade">
+                <img src="image/Event9.jpg" alt="Event Activity 1">
+            </div>
+            <div class="slide fade">
+                <img src="image/Event7.jpg" alt="Event Activity 2">
+            </div>
+            <div class="slide fade">
+                <img src="image/Event8.jpg" alt="Event Activity 3">
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>What to expect</h2>
+        <p class="subtitle">Immerse yourself in the world of coffee.</p>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>Learn from Experts</h3>
+                <p>Our master roasters and champion baristas share their secrets in hands-on brewing classes.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                <h3>Taste Rare Blends</h3>
+                <p>Experience exclusive, limited-time single-origin coffees during our tasting sessions.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                <h3>Meet the Community</h3>
+                <p>Connect with fellow coffee lovers and industry experts during our relaxed evening social events.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="events-schedule">
+        <h2>Schedule your routine</h2>
+        <p class="subtitle">Find an event that fits your taste and sign up online.</p>
+
+        <div class="events-grid">
+            <div class="event-card">
+                <div class="event-date">This Friday, 7:00 PM</div>
+                <h3>Latte Art & Brewing Masterclass</h3>
+                <p class="event-desc">Perfect your pour. Learn the techniques behind the heart, rosetta, and advanced brewing methods.</p>
+                <ul class="event-details">
+                    <li><i class="fa-solid fa-location-dot"></i> Main Workshop Area</li>
+                    <li><i class="fa-regular fa-clock"></i> 2 Hours</li>
+                    <li><i class="fa-solid fa-user-group"></i> Max 10 People</li>
+                </ul>
+                <button class="btn-register" onclick="openRegistration('Latte Art & Brewing Masterclass')">Register Now ($25)</button>
+            </div>
+
+            <div class="event-card">
+                <div class="event-date">Saturday, 10:00 AM</div>
+                <h3>Single Origin Cupping Session</h3>
+                <p class="event-desc">A guided coffee tasting session featuring our newest Ethiopian and Colombian imported beans.</p>
+                <ul class="event-details">
+                    <li><i class="fa-solid fa-location-dot"></i> Tasting Room</li>
+                    <li><i class="fa-regular fa-clock"></i> 1.5 Hours</li>
+                    <li><i class="fa-solid fa-user-group"></i> Free for Gold Members</li>
+                </ul>
+                <button class="btn-register" onclick="openRegistration('Single Origin Cupping Session')">Register Now (Free)</button>
+            </div>
+
+            <div class="event-card">
+                <div class="event-date">Next Thursday, 6:00 PM</div>
+                <h3>Meet the Roaster: Evening Talk</h3>
+                <p class="event-desc">Join our Head Roaster as he discusses the journey of a coffee bean from farm to cup.</p>
+                <ul class="event-details">
+                    <li><i class="fa-solid fa-location-dot"></i> The Lounge</li>
+                    <li><i class="fa-regular fa-clock"></i> 2 Hours</li>
+                    <li><i class="fa-solid fa-user-group"></i> Open to everyone</li>
+                </ul>
+                <button class="btn-register" onclick="openRegistration('Meet the Roaster: Evening Talk')">Reserve a Seat</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="registrationModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeRegistration()">&times;</span>
+            <div class="modal-text">
+                <h2>Event Registration</h2>
+                <p style="margin-bottom: 20px;">You are registering for: <br><strong id="eventNameDisplay" class="highlight-text"></strong></p>
+                
+                <form id="eventForm" class="registration-form">
+                    <div class="input-group">
+                        <input type="text" id="regFirstName" placeholder="First Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="regLastName" placeholder="Last Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="regEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <select required class="modal-select">
+                            <option value="">Number of Attendees</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit-reg">Complete Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+<footer class="footer">
+        <div class="footer-links-container">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <a href="#">Our Heritage</a>
+                <a href="#">Our Coffee</a>
+                <a href="#">About Bean Boutique</a>
+                <a href="#">Customer Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Careers</h4>
+                <a href="#">Culture and Values</a>
+                <a href="#">Join Our Team</a>
+                <a href="#">Alumni Community</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Social Impact</h4>
+                <a href="#">Ethical Sourcing</a>
+                <a href="#">Sustainability</a>
+                <a href="#">Community Foundation</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Order and Pick Up</h4>
+                <a href="#">Order on the App</a>
+                <a href="#">Order on the Web</a>
+                <a href="#">Delivery Options</a>
+                <a href="#">Explore Coffee for Home</a>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+             <div class="footer-bottom-wrapper">
+            
+        <div class="social-icons">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+
+            <div class="legal-links">
+                <a href="#">Privacy Notice</a>
+                <span class="divider">|</span>
+                <a href="#">Terms of Use</a>
+                <span class="divider">|</span>
+                <a href="#"> Information</a>
+            </div>
+
+            <p class="copyright-text">© 2026 Bean Boutique Coffee Company. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</html> 

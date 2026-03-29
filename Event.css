@@ -1,0 +1,120 @@
+/* ==========================================================
+   RESET & VARIABLES (#f4b04f THEME)
+   ========================================================== */
+:root {
+    --theme-color: #f4b04f; /* Main Orange/Gold */
+    --theme-hover: #d4953a; /* Darker Hover */
+    --bg-light: #fffaf0; /* Very light orange tint for backgrounds */
+    --text-dark: #1a1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--bg-light); color: #333; }
+a { text-decoration: none; color: inherit; }
+
+/* ==========================================================
+   NAVIGATION BAR
+   ========================================================== */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 25px 8%; background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+.logo { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--text-dark); }
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { font-weight: 500; font-size: 0.95rem; color: var(--text-dark); transition: 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--theme-color); }
+
+/* ==========================================================
+   HERO SECTION & SLIDESHOW
+   ========================================================== */
+.events-hero { background-color: var(--bg-light); padding: 80px 20px 40px 20px; text-align: center; }
+.events-hero h1 { font-family: 'Playfair Display', 'Lora', serif; font-size: 3.5rem; color: var(--text-dark); margin-bottom: 15px; }
+.events-hero p { color: #555; font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+/* Slideshow Styles */
+.event-gallery-section { padding: 0 5% 60px 5%; background-color: var(--bg-light); border-bottom: 1px solid #eee; }
+.slideshow-container { max-width: 1000px; position: relative; margin: auto; border-radius: 15px; overflow: hidden; box-shadow: 0 15px 40px rgba(244, 176, 79, 0.2); }
+.slide { display: none; width: 100%; height: 450px; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.fade { animation-name: fade; animation-duration: 1.5s; }
+@keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+/* ==========================================================
+   SECTION HEADERS
+   ========================================================== */
+.how-it-works, .events-schedule { padding: 80px 8%; background-color: #ffffff; text-align: center; }
+.events-schedule { background-color: var(--bg-light); }
+h2 { font-size: 2.2rem; color: var(--text-dark); font-weight: 700; margin-bottom: 10px; }
+.subtitle { color: #666; font-size: 1rem; margin-bottom: 50px; }
+
+/* ==========================================================
+   FEATURES GRID (What to expect)
+   ========================================================== */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1000px; margin: 0 auto; }
+.feature-item { padding: 20px; transition: transform 0.3s; }
+.feature-item:hover { transform: translateY(-5px); }
+.feature-icon { font-size: 3rem; color: var(--theme-color); margin-bottom: 20px; }
+.feature-item h3 { font-size: 1.3rem; color: var(--text-dark); margin-bottom: 15px; }
+.feature-item p { color: #666; line-height: 1.6; font-size: 0.95rem; }
+
+/* ==========================================================
+   EVENTS CARDS GRID (#f4b04f Accents)
+   ========================================================== */
+.events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.event-card { background: #fff; border-radius: 15px; padding: 40px 30px; text-align: left; display: flex; flex-direction: column; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s ease; border-top: 5px solid var(--theme-color); }
+.event-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(244, 176, 79, 0.15); }
+
+.event-date { font-weight: 600; font-size: 0.9rem; color: var(--theme-color); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+.event-card h3 { font-size: 1.5rem; color: var(--text-dark); margin-bottom: 15px; line-height: 1.3; }
+.event-desc { font-size: 0.95rem; color: #555; line-height: 1.6; margin-bottom: 25px; flex-grow: 1; }
+.event-details { list-style: none; margin-bottom: 30px; }
+.event-details li { margin-bottom: 10px; font-size: 0.9rem; color: #666; display: flex; align-items: center; gap: 10px; }
+.event-details li i { color: var(--theme-color); width: 15px;}
+
+/* Register Button */
+.btn-register { background: var(--theme-color); border: none; color: #fff; padding: 15px 20px; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.3s ease; width: 100%; text-align: center; }
+.btn-register:hover { background-color: var(--theme-hover); transform: scale(1.03); }
+
+/* ==========================================================
+   REGISTRATION MODAL (POPUP)
+   ========================================================== */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; z-index: 2000; backdrop-filter: blur(5px); }
+.modal-box { background: #fff; padding: 40px; border-radius: 12px; width: 90%; max-width: 450px; position: relative; animation: popIn 0.3s ease-out forwards; text-align: center; border-top: 6px solid var(--theme-color);}
+@keyframes popIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #888; transition: 0.3s; line-height: 1; }
+.close-btn:hover { color: var(--theme-color); }
+.modal-text h2 { font-size: 1.8rem; margin-bottom: 10px; color: var(--text-dark); }
+.highlight-text { color: var(--theme-color); font-size: 1.1rem; }
+
+.registration-form { margin-top: 20px; }
+.input-group { margin-bottom: 15px; }
+.input-group input, .modal-select { width: 100%; padding: 12px 15px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Poppins', sans-serif; transition: 0.3s; color: #333;}
+.input-group input:focus, .modal-select:focus { border-color: var(--theme-color); outline: none; }
+.btn-submit-reg { width: 100%; background-color: var(--theme-color); color: white; padding: 15px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+.btn-submit-reg:hover { background-color: var(--theme-hover); }
+
+/* ==========================================================
+   FOOTER & RESPONSIVE
+   ========================================================== */
+.footer { background-color: #ffffff; padding: 60px 8% 30px 8%; border-top: 1px solid #e0e0e0; }
+.footer-links-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; max-width: 1200px; margin: 0 auto 40px auto; }
+.footer-column { display: flex; flex-direction: column; min-width: 200px; }
+.footer-column h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; color: var(--text-dark); }
+.footer-column a { color: #555; font-size: 0.95rem; margin-bottom: 15px; transition: 0.3s; }
+.footer-column a:hover { color: var(--theme-color); text-decoration: underline; }
+.footer-divider { border: none; border-top: 2px solid #f1f0f0; margin: 30px auto; max-width: 1200px; }
+.footer-bottom-wrapper { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.social-icons { display: flex; gap: 15px; }
+.social-icons a { display: flex; justify-content: center; align-items: center; width: 35px; height: 35px; background-color: var(--text-dark); color: #fff; border-radius: 50%; transition: 0.3s; }
+.social-icons a:hover { transform: translateY(-3px); background-color: var(--theme-color); }
+.copyright-text { color: #888; font-size: 0.85rem; margin-top: 10px; }
+
+@media (max-width: 992px) { 
+    .features-grid, .events-grid { grid-template-columns: repeat(2, 1fr); } 
+    .slide { height: 350px; }
+}
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 15px; }
+    .features-grid, .events-grid { grid-template-columns: 1fr; }
+    .events-hero h1 { font-size: 2.5rem; }
+    .slide { height: 250px; }
+    .footer-links-container { flex-direction: column; gap: 30px; }
+}
